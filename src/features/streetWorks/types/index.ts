@@ -14,9 +14,9 @@ export const AREAS = [
 ] as const;
 export type Area = (typeof AREAS)[number];
 
-export const HARM_TICKS = ['fall', 'missed', 'avoided', 'isolated'] as const;
+export const IMPACT_TICKS = ['fall', 'missed', 'avoided', 'isolated'] as const;
 export const PROBLEM_TICKS = ['closed', 'surface', 'crossing', 'barriers', 'nowarning', 'noise'] as const;
-export type Tick = (typeof HARM_TICKS)[number] | (typeof PROBLEM_TICKS)[number];
+export type Tick = (typeof IMPACT_TICKS)[number] | (typeof PROBLEM_TICKS)[number];
 
 export type ReportedBy = 'self' | 'support' | 'researcher';
 
@@ -63,7 +63,7 @@ export interface BoardRow {
   name: string;
   area: string | null;
   reports: number;
-  harm: number;
+  impact: number;
   counts: Record<Tick, number>;
 }
 

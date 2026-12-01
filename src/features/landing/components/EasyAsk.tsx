@@ -31,7 +31,7 @@ export const EasyAsk = () => {
         </p>
 
         <p className="m-0 mb-6 font-sans text-sm leading-relaxed text-warm-grey">
-          Languages: English now; Bengali, Urdu, Somali and Polish coming soon.
+          Languages: English now; other languages coming in Q1 2027.
         </p>
 
         <ul className="m-0 mb-8 flex list-none flex-wrap gap-2.5 p-0">

@@ -7,7 +7,7 @@ import { cn } from '@/utils/classNames';
 import { USE_MOCK, submitReport } from '../services/streetWorksApi';
 import {
   AREAS,
-  HARM_TICKS,
+  IMPACT_TICKS,
   PROBLEM_TICKS,
   TICK_QUESTIONS,
   type Area,
@@ -249,7 +249,7 @@ export const ReportPage = () => {
                     Tick one or more.
                   </p>
                   <div className="grid gap-2.5">
-                    {HARM_TICKS.map(tickBox)}
+                    {IMPACT_TICKS.map(tickBox)}
                     {PROBLEM_TICKS.map(tickBox)}
                   </div>
                 </fieldset>

@@ -16,8 +16,8 @@ const counts = (ticks: Partial<Record<Tick, number>>): Record<Tick, number> => (
   ...ticks,
 });
 
-const row = (name: string, area: string | null, reports: number, harm: number, c: Partial<Record<Tick, number>>): BoardRow => ({
-  name, area, reports, harm, counts: counts(c),
+const row = (name: string, area: string | null, reports: number, impact: number, c: Partial<Record<Tick, number>>): BoardRow => ({
+  name, area, reports, impact, counts: counts(c),
 });
 
 const DEMO_BOARD: Omit<Board, 'period'> = {

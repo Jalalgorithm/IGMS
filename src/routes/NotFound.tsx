@@ -1,6 +1,9 @@
 import { Link } from 'react-router';
+import { useNoIndex } from '@/hooks/useSeo';
 
-export const NotFound = () => (
+export const NotFound = () => {
+  useNoIndex();
+  return (
   <main
     id="main"
     className="mx-auto flex min-h-screen max-w-2xl flex-col items-start justify-center gap-6 px-6"
@@ -23,3 +26,4 @@ export const NotFound = () => (
     </Link>
   </main>
 );
+};

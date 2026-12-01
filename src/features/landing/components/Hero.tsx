@@ -1,4 +1,5 @@
 import disabilityConfident from '@/assets/brand/dc-badge.png';
+import liftEndorsed from '@/assets/brand/lift-project-endorsed-provider.png';
 import heroImage from '@/assets/images/hero-community.jpg';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/shared/Reveal';
@@ -61,17 +62,28 @@ export const Hero = () => {
           </Button>
         </div>
 
-        {/* The badge artwork has dark text on a transparent ground, so it sits
-            on a white chip to stay legible over the photo. */}
-        <div className="mt-6 inline-flex rounded-xl bg-white px-3 py-2 shadow-card">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {/* The badge artwork has dark text on a transparent ground, so it sits
+              on a white chip to stay legible over the photo. */}
+          <div className="inline-flex rounded-xl bg-white px-3 py-2 shadow-card">
+            <img
+              src={disabilityConfident}
+              alt="Disability Confident Committed employer"
+              width={500}
+              height={241}
+              className="h-11 w-auto sm:h-12"
+            />
+          </div>
+          {/* Flat artwork with its own navy panel, so no chip — just the card radius. */}
           <img
-            src={disabilityConfident}
-            alt="Disability Confident Committed employer"
-            width={500}
-            height={241}
-            className="h-11 w-auto sm:h-12"
+            src={liftEndorsed}
+            alt="Endorsed Provider of The Lift Project"
+            width={319}
+            height={155}
+            className="h-[3.75rem] w-auto rounded-xl shadow-card sm:h-16"
           />
         </div>
+
       </Reveal>
 
       {/* Charcoal on marigold (8.2:1) — the links stay charcoal rather than

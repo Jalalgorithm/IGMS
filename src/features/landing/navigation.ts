@@ -71,6 +71,13 @@ export const ORG = {
   /** Companies House number — shown in the footer and the waitlist emails. */
   registeredNumber: '16227437',
   address: 'Office 11436, 182–184 High Street North, East Ham, London E6 2JA, United Kingdom',
+  officePhone: '+44 (0) 20 8058 5041',
+  officePhoneHref: 'tel:+442080585041',
+  /** UK WhatsApp line — shown in the hero and footer so contact never depends on a form. */
+  whatsappNumber: '+44 (0) 7464 235009',
+  whatsappUrl: 'https://wa.me/447464235009',
+  instagramHandle: '@igms.cic',
+  instagramUrl: 'https://www.instagram.com/igms.cic',
   /**
    * ICO data-protection register — a separate registration from the company
    * number above, and the one that matters to anyone deciding whether to hand

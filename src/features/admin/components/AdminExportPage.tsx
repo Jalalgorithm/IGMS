@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import mark from '@/assets/brand/igms-mark.png';
+import { useNoIndex } from '@/hooks/useSeo';
 import type { ApiErrorShape } from '@/types';
 import { USE_MOCK, downloadExport, verifyPassword, type Dataset } from '../services/exportsApi';
 
@@ -185,13 +186,9 @@ export const AdminExportPage = () => {
   const [password, setPassword] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | undefined>();
 
+  useNoIndex();
   useEffect(() => {
     document.title = 'Staff downloads — IGMS';
-    const robots = document.createElement('meta');
-    robots.name = 'robots';
-    robots.content = 'noindex, nofollow';
-    document.head.appendChild(robots);
-    return () => robots.remove();
   }, []);
 
   if (password) {

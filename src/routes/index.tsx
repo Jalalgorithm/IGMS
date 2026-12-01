@@ -4,6 +4,7 @@ import { AdminExportPage } from '@/features/admin';
 import { LandingPage } from '@/features/landing';
 import { PolicyPage } from '@/features/legal';
 import { ReportPage, StreetWorksPage } from '@/features/streetWorks';
+import { useCanonical } from '@/hooks/useSeo';
 import { NotFound } from './NotFound';
 
 /**
@@ -11,12 +12,15 @@ import { NotFound } from './NotFound';
  * top, while Back returns to where you were — without it, the browser kept
  * the previous page's scroll position and new pages opened at the footer.
  */
-const RootLayout = () => (
-  <>
-    <ScrollRestoration />
-    <Outlet />
-  </>
-);
+const RootLayout = () => {
+  useCanonical();
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  );
+};
 
 /**
  * The public site is one scrolling page, the street works project pages, the

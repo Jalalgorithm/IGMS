@@ -1,3 +1,4 @@
+import communityEnergyEngland from '@/assets/partners/community-energy-england.png';
 import communityFund from '@/assets/partners/community-fund.png';
 import menopauseExperts from '@/assets/partners/menopause-experts.png';
 import londonsLifelines from '@/assets/partners/londons-lifelines.png';
@@ -27,6 +28,7 @@ const PARTNERS: readonly Partner[] = [
   { name: 'Refugee Employment Network', image: refugeeEmploymentNetwork, surface: '#000000' },
   { name: 'NordVPN', image: nordVpn, surface: '#EFF8FF' },
   { name: 'Menopause Experts', image: menopauseExperts },
+  { name: 'Community Energy England', image: communityEnergyEngland },
 ];
 
 interface PartnerLogosProps {

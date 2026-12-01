@@ -31,7 +31,7 @@ const HUMAN_COST = [
 
 const STEPS = [
   { title: 'You tick what happened', body: 'One question, a few tick boxes, your area. Anonymous and takes 30 seconds.' },
-  { title: 'We rank hotspots by harm', body: 'Falls, missed work and isolation count most, so the worst streets for people rise to the top.' },
+  { title: 'We rank hotspots by impact', body: 'Falls, missed work and isolation count most, so the worst streets for people rise to the top.' },
   { title: 'We brief Newham Council', body: 'Each month the top hotspots go to the council with the evidence and a clear request.' },
 ] as const;
 
@@ -47,12 +47,12 @@ const briefFor = (row: BoardRow, grouping: Grouping, period: Period): string => 
   const where = row.area ? `${row.name}, ${row.area}` : row.name;
   const c = row.counts;
   const lines = [`${where}: ${row.reports} anonymous ${row.reports === 1 ? 'report' : 'reports'} ${per}.`, '', 'Human cost:'];
-  const harm: string[] = [];
-  if (c.fall) harm.push(`- ${people(c.fall)} had a fall or near miss.`);
-  if (c.missed) harm.push(`- ${people(c.missed)} were made late for or missed work, an interview or an appointment.`);
-  if (c.isolated) harm.push(`- ${people(c.isolated)} now go out less or feel cut off.`);
-  if (c.avoided) harm.push(`- ${people(c.avoided)} gave up a trip or needed someone's help.`);
-  lines.push(...(harm.length ? harm : ['- No falls, missed appointments or lost trips reported yet.']));
+  const impact: string[] = [];
+  if (c.fall) impact.push(`- ${people(c.fall)} had a fall or near miss.`);
+  if (c.missed) impact.push(`- ${people(c.missed)} were made late for or missed work, an interview or an appointment.`);
+  if (c.isolated) impact.push(`- ${people(c.isolated)} now go out less or feel cut off.`);
+  if (c.avoided) impact.push(`- ${people(c.avoided)} gave up a trip or needed someone's help.`);
+  lines.push(...(impact.length ? impact : ['- No falls, missed appointments or lost trips reported yet.']));
 
   const problems = (['closed', 'surface', 'crossing', 'barriers', 'noise'] as const)
     .filter((tick) => c[tick] > 0)
@@ -115,7 +115,7 @@ const Board = () => {
   });
 
   const rows = data ? data[grouping] : [];
-  const max = rows[0]?.harm || 1;
+  const max = rows[0]?.impact || 1;
   const nameOf = (row: BoardRow) => (grouping === 'ticks' ? TICK_LABELS[row.name as Tick] : row.name);
 
   const copy = async (text: string) => {
@@ -164,7 +164,7 @@ const Board = () => {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="m-0 font-sans text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-terracotta">
-              Ranked by harm to people
+              Ranked by impact on people
             </p>
             <h3 className="m-0 mt-1 font-display text-2xl font-semibold text-charcoal">Hotspot board</h3>
           </div>
@@ -225,12 +225,12 @@ const Board = () => {
                         ) : null}
                       </span>
                       <span aria-hidden="true" className="mt-2 block h-2 overflow-hidden rounded bg-sand/30">
-                        <span className="block h-full bg-marigold" style={{ width: `${Math.max(4, (100 * row.harm) / max)}%` }} />
+                        <span className="block h-full bg-marigold" style={{ width: `${Math.max(4, (100 * row.impact) / max)}%` }} />
                       </span>
                     </span>
                     <span className="text-right tabular-nums">
-                      <span className="block font-display text-xl font-semibold leading-none text-charcoal">{row.harm}</span>
-                      <span className="font-sans text-[0.6875rem] uppercase tracking-[0.08em] text-warm-grey">harm</span>
+                      <span className="block font-display text-xl font-semibold leading-none text-charcoal">{row.impact}</span>
+                      <span className="font-sans text-[0.6875rem] uppercase tracking-[0.08em] text-warm-grey">impact</span>
                     </span>
                   </button>
                   {isOpen ? (
@@ -259,7 +259,7 @@ const Board = () => {
           </ol>
         )}
         <p className="m-0 mt-4 font-sans text-[0.8125rem] leading-relaxed text-warm-grey">
-          Harm points per tick: a fall or near miss 5, missed work or an appointment 4, going out less,
+          Impact points per tick: a fall or near miss 5, missed work or an appointment 4, going out less,
           giving up a trip or needing help 3, any other problem 1. A street is only named once several
           people have reported it. Tap a row to see the brief we send to the council.
         </p>
