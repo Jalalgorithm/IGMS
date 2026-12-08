@@ -8,6 +8,7 @@ import refugeeEmploymentNetwork from '@/assets/partners/refugee-employment-netwo
 import theLiftProject from '@/assets/partners/the-lift-project.png';
 import { Reveal } from '@/components/shared/Reveal';
 import { SectionHeading } from '@/components/shared/SectionHeading';
+import { TradesToDataCentres } from './TradesToDataCentres';
 
 interface Partner {
   readonly name: string;
@@ -66,8 +67,13 @@ export const Partners = () => (
   <section
     id="partners"
     aria-labelledby="partners-heading"
-    className="overflow-hidden bg-tint-marigold py-24"
+    className="overflow-hidden bg-tint-marigold pb-24 pt-8"
   >
+    {/* Same left edge as the hero copy and badges above. */}
+    <Reveal className="mb-12 px-6 md:mb-8 md:px-12">
+      <TradesToDataCentres />
+    </Reveal>
+
     <div className="mx-auto max-w-[80rem] px-6 md:px-12">
       <Reveal className="mb-10">
         <SectionHeading
